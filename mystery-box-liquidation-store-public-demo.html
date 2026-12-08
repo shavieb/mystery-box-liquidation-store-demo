@@ -1,0 +1,561 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="light dark" />
+<link rel="icon" href="data:," />
+<title>Mystery Box Liquidation Store — Public Demo</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&family=Barlow:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#f6f6f4; --surface:#ffffff; --surface2:#eeeeea; --text:#161616; --muted:#6b6b66; --line:#e2e2dc;
+  --ink:#171713; --accent:#e85d04; --accent2:#f48c06; --accent-soft:#fff1e6; --green:#137547; --green-bg:#e6f4ec;
+  --dark:#141412; --dark2:#1e1e1b; --yellow:#ffba08; --red:#c1121f; --radius:14px;
+  --shadow:0 10px 30px rgba(0,0,0,.08);
+}
+@media (prefers-color-scheme: dark){
+  :root{ --bg:#121210; --surface:#1c1c19; --surface2:#262622; --text:#f2f2ed; --muted:#a8a8a0; --line:#33332e; --accent-soft:#2e1e0f; --green-bg:#12291c; --shadow:0 10px 30px rgba(0,0,0,.35); }
+}
+*{box-sizing:border-box} html{scroll-behavior:smooth}
+body{margin:0;font-family:"Barlow",system-ui,sans-serif;background:var(--bg);color:var(--text);line-height:1.5}
+a{color:inherit;text-decoration:none} button,input,select,textarea{font:inherit}
+button,[role="button"],select,summary,input:not([type="checkbox"]){min-height:44px}
+img,svg{display:block;max-width:100%}
+.wrap{max-width:1180px;margin:0 auto;padding:0 20px}
+.topbar{background:#141412;color:#fff;text-align:center;font-size:13px;font-weight:600;letter-spacing:.04em;text-transform:uppercase;padding:9px 16px}
+.topbar b{color:var(--yellow)}
+header.site{position:sticky;top:0;z-index:40;background:var(--surface);border-bottom:1px solid var(--line)}
+.header-in{display:flex;align-items:center;gap:18px;padding:14px 0}
+.logo{display:flex;align-items:center;gap:11px;flex-shrink:0}
+.logo-mark{width:42px;height:42px;background:var(--ink);color:#fff;display:grid;place-items:center;border-radius:9px;font-family:"Barlow Condensed";font-weight:800;font-size:22px;line-height:1}
+.logo-mark span{color:var(--yellow)}
+.logo-text{line-height:1}
+.logo-text strong{font-family:"Barlow Condensed";font-size:22px;letter-spacing:.02em;text-transform:uppercase;display:block}
+.logo-text small{font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);font-weight:700}
+nav.main{display:flex;gap:4px;margin-left:10px;flex-wrap:wrap}
+nav.main button{background:none;border:0;padding:9px 13px;border-radius:999px;font-weight:700;font-size:15px;cursor:pointer;color:var(--text)}
+nav.main button.active{background:var(--ink);color:#fff}
+.header-actions{margin-left:auto;display:flex;gap:10px;align-items:center}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border-radius:999px;padding:11px 20px;font-weight:700;border:1px solid transparent;cursor:pointer;font-size:15px;transition:.15s}
+.btn-primary{background:var(--accent);color:#fff}.btn-primary:hover{background:#d14e02}
+.btn-dark{background:var(--ink);color:#fff}.btn-outline{background:transparent;border-color:var(--line);color:var(--text)}
+.btn-sm{padding:8px 14px;font-size:14px;min-height:38px}
+.cart-btn{position:relative;background:var(--ink);color:#fff;border:0;border-radius:999px;padding:11px 18px;font-weight:700;cursor:pointer;display:flex;gap:8px;align-items:center}
+.cart-count{background:var(--yellow);color:#111;border-radius:999px;min-width:22px;height:22px;display:grid;place-items:center;font-size:12px;padding:0 5px}
+.hero{background:var(--dark);color:#fff;overflow:hidden;position:relative}
+.hero::after{content:"";position:absolute;inset:0;background:repeating-linear-gradient(-45deg,transparent,transparent 18px,rgba(255,255,255,.025) 18px,rgba(255,255,255,.025) 36px);pointer-events:none}
+.hero-in{position:relative;z-index:1;display:grid;grid-template-columns:1.15fr .85fr;gap:36px;padding:52px 0 46px;align-items:center}
+.eyebrow{display:inline-flex;background:rgba(255,186,8,.16);color:var(--yellow);border:1px solid rgba(255,186,8,.35);padding:6px 11px;border-radius:999px;font-size:12px;font-weight:800;letter-spacing:.12em;text-transform:uppercase}
+.hero h1{font-family:"Barlow Condensed";font-size:clamp(44px,6vw,72px);line-height:.92;text-transform:uppercase;margin:16px 0 14px;letter-spacing:.01em}
+.hero h1 em{font-style:normal;color:var(--yellow)}
+.hero p.lead{font-size:18px;color:#d6d6cf;max-width:540px;margin:0 0 22px}
+.hero-cta{display:flex;gap:12px;flex-wrap:wrap}
+.hero-stats{display:flex;gap:22px;margin-top:28px;flex-wrap:wrap}
+.hero-stats div b{font-family:"Barlow Condensed";font-size:28px;display:block;line-height:1}
+.hero-stats div span{font-size:13px;color:#bdbdb2;text-transform:uppercase;letter-spacing:.08em;font-weight:700}
+.hero-card{background:#fff;color:#141412;border-radius:18px;padding:18px;box-shadow:0 24px 50px rgba(0,0,0,.35);transform:rotate(1.2deg)}
+.hero-card-top{display:flex;justify-content:space-between;align-items:flex-start}
+.badge{display:inline-flex;padding:5px 9px;border-radius:999px;font-size:11px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;background:var(--accent-soft);color:var(--accent)}
+.badge.green{background:var(--green-bg);color:var(--green)} .badge.dark{background:#141412;color:#fff} .badge.yellow{background:#fff3c4;color:#7a5a00}
+.hero-visual{height:170px;border-radius:12px;background:linear-gradient(135deg,#ffba08,#f48c06 55%,#e85d04);display:grid;place-items:center;font-size:76px;margin:12px 0}
+.price-row{display:flex;align-items:baseline;gap:10px}.price{font-family:"Barlow Condensed";font-size:32px;font-weight:800}.was{color:#888;text-decoration:line-through;font-weight:600}.save{color:var(--green);font-weight:800}
+section{padding:52px 0}
+.sec-head{display:flex;justify-content:space-between;align-items:end;gap:16px;margin-bottom:22px;flex-wrap:wrap}
+.sec-head h2{font-family:"Barlow Condensed";font-size:36px;text-transform:uppercase;line-height:1;margin:0}
+.sec-head p{color:var(--muted);margin:6px 0 0;max-width:560px}
+.cat-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+.cat{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:18px;cursor:pointer;text-align:left}
+.cat:hover{border-color:var(--accent)}
+.cat .ic{font-size:30px;margin-bottom:10px}.cat b{font-size:17px;display:block}.cat span{color:var(--muted);font-size:14px}
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.step{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:20px}
+.step-num{width:36px;height:36px;border-radius:50%;background:var(--ink);color:#fff;display:grid;place-items:center;font-weight:800;margin-bottom:12px}
+.grid-products{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:16px;overflow:hidden;display:flex;flex-direction:column}
+.card:hover{box-shadow:var(--shadow)}
+.card-visual{height:168px;display:grid;place-items:center;font-size:62px;position:relative}
+.card-visual .badge{position:absolute;top:12px;left:12px;background:#fff;color:#141412;box-shadow:0 4px 14px rgba(0,0,0,.15)}
+.card-visual .stock-pill{position:absolute;top:12px;right:12px;background:rgba(20,20,18,.88);color:#fff;font-size:12px;font-weight:700;padding:5px 9px;border-radius:999px}
+.card-body{padding:16px;display:flex;flex-direction:column;gap:8px;flex:1}
+.card-body h3{margin:0;font-size:18px;line-height:1.25}
+.meta{font-size:13px;color:var(--muted);font-weight:600;text-transform:uppercase;letter-spacing:.05em}
+.stars{color:#e8a100;font-size:14px;letter-spacing:1px}.stars span{color:var(--muted);letter-spacing:0}
+.card-foot{margin-top:auto;display:flex;align-items:center;justify-content:space-between;gap:10px;padding-top:8px}
+.toolbar{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:14px;display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-bottom:18px}
+.toolbar input[type="search"]{flex:1;min-width:200px;padding:11px 14px;border:1px solid var(--line);border-radius:999px;background:var(--bg);color:var(--text)}
+.toolbar select{padding:11px 12px;border:1px solid var(--line);border-radius:999px;background:var(--bg);color:var(--text);font-weight:600}
+.chips{display:flex;gap:8px;flex-wrap:wrap}
+.chip{border:1px solid var(--line);background:var(--surface);border-radius:999px;padding:9px 14px;font-weight:700;cursor:pointer;font-size:14px}
+.chip.active{background:var(--ink);color:#fff;border-color:var(--ink)}
+.view{display:none}.view.active{display:block}
+.breadcrumb{font-size:14px;color:var(--muted);margin:22px 0 14px}.breadcrumb button{background:none;border:0;color:var(--accent);font-weight:700;cursor:pointer;padding:6px 4px}
+.product-layout{display:grid;grid-template-columns:1fr 1fr;gap:28px;padding-bottom:52px}
+.product-visual{border-radius:18px;min-height:340px;display:grid;place-items:center;font-size:110px;border:1px solid var(--line)}
+.product-info h1{font-family:"Barlow Condensed";font-size:42px;line-height:1;text-transform:uppercase;margin:8px 0 10px}
+.includes{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:16px;margin:16px 0}
+.includes li{margin:5px 0}
+.qty-row{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin:16px 0}
+.qty-ctrl{display:flex;align-items:center;border:1px solid var(--line);border-radius:999px;overflow:hidden;background:var(--surface)}
+.qty-ctrl button{width:44px;height:44px;border:0;background:transparent;font-size:20px;cursor:pointer;font-weight:800}
+.qty-ctrl span{min-width:34px;text-align:center;font-weight:800}
+.drawer-overlay{position:fixed;inset:0;background:rgba(0,0,0,.5);z-index:60;display:none}
+.drawer-overlay.open{display:block}
+.drawer{position:fixed;top:0;right:0;height:100dvh;width:min(430px,100vw);background:var(--surface);z-index:61;display:none;flex-direction:column;box-shadow:-10px 0 40px rgba(0,0,0,.2)}
+.drawer.open{display:flex;animation:slideIn .22s ease}
+@keyframes slideIn{from{transform:translateX(30px);opacity:.6}to{transform:none;opacity:1}}
+.drawer-head{display:flex;justify-content:space-between;align-items:center;padding:18px;border-bottom:1px solid var(--line)}
+.drawer-head h3{margin:0;font-family:"Barlow Condensed";font-size:24px;text-transform:uppercase}
+.ship-progress{padding:14px 18px;border-bottom:1px solid var(--line);background:var(--surface2)}
+.progress{height:10px;background:var(--line);border-radius:999px;overflow:hidden;margin-top:8px}.progress i{display:block;height:100%;background:var(--green);border-radius:999px;transition:.3s}
+.cart-items{flex:1;overflow:auto;padding:14px 18px;display:flex;flex-direction:column;gap:12px}
+.cart-item{display:flex;gap:12px;border:1px solid var(--line);border-radius:12px;padding:12px}
+.cart-thumb{width:64px;height:64px;border-radius:10px;display:grid;place-items:center;font-size:30px;flex-shrink:0}
+.drawer-foot{padding:16px 18px;border-top:1px solid var(--line)}
+.totals{display:grid;gap:6px;font-size:15px}.totals div{display:flex;justify-content:space-between}.totals .grand{font-size:19px;font-weight:800;border-top:1px solid var(--line);padding-top:8px;margin-top:4px}
+.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.field{display:flex;flex-direction:column;gap:6px}.field.full{grid-column:1/-1}
+.field label{font-weight:700;font-size:14px}.field input,.field select,.field textarea{padding:12px 13px;border:1px solid var(--line);border-radius:10px;background:var(--surface);color:var(--text);width:100%}
+.panel{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:20px}
+.split{display:grid;grid-template-columns:1.25fr .75fr;gap:20px;align-items:start;padding:28px 0 52px}
+.notice{background:#fff8db;border:1px solid #ecd67a;color:#5c4a00;border-radius:12px;padding:13px 15px;font-size:14px}
+@media (prefers-color-scheme: dark){.notice{background:#2a2410;color:#f5d76e;border-color:#5a4d1a}}
+.admin-tabs{display:flex;gap:8px;flex-wrap:wrap;margin:18px 0}
+.stat-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-bottom:18px}
+.stat{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:16px}.stat b{font-family:"Barlow Condensed";font-size:30px;display:block;line-height:1}.stat span{color:var(--muted);font-size:13px;font-weight:700;text-transform:uppercase;letter-spacing:.06em}
+.table-wrap{overflow:auto;border:1px solid var(--line);border-radius:14px;background:var(--surface)}
+table{width:100%;border-collapse:collapse;min-width:640px}th,td{padding:12px 14px;text-align:left;border-bottom:1px solid var(--line);font-size:14px;vertical-align:top}th{background:var(--surface2);font-size:12px;text-transform:uppercase;letter-spacing:.06em}
+table input,table select{padding:8px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--text);min-height:38px}
+footer{background:var(--dark);color:#c9c9c0;padding:36px 0;margin-top:0}
+footer .wrap{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:24px}
+footer b{color:#fff}
+.toast{position:fixed;left:50%;bottom:22px;transform:translate(-50%,80px);background:#141412;color:#fff;padding:13px 18px;border-radius:999px;font-weight:700;z-index:80;transition:.25s;box-shadow:0 12px 30px rgba(0,0,0,.3);max-width:92vw;text-align:center}
+.toast.show{transform:translate(-50%,0)}
+.empty{border:1.5px dashed var(--line);border-radius:14px;padding:28px;text-align:center;color:var(--muted)}
+.success-hero{text-align:center;padding:52px 20px}.success-hero .check{width:74px;height:74px;border-radius:50%;background:var(--green-bg);color:var(--green);display:grid;place-items:center;font-size:36px;margin:0 auto 16px}
+.faq details{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:6px 16px;margin-bottom:10px}
+.faq summary{font-weight:700;cursor:pointer;padding:10px 0}
+@media(max-width:900px){.hero-in,.product-layout,.split{grid-template-columns:1fr}.grid-products{grid-template-columns:repeat(2,1fr)}.cat-grid{grid-template-columns:repeat(2,1fr)}.stat-grid{grid-template-columns:repeat(2,1fr)}footer .wrap{grid-template-columns:1fr}.steps{grid-template-columns:1fr}nav.main{order:3;width:100%} .header-in{flex-wrap:wrap}}
+@media(max-width:560px){.grid-products{grid-template-columns:1fr}.form-grid{grid-template-columns:1fr}.hero{padding:0}.hero-in{padding:34px 0}.logo-text small{display:none}}
+</style>
+</head>
+<body>
+<div class="topbar">Demo concept — sample data only &nbsp;•&nbsp; Prices in <b>CAD</b> &nbsp;•&nbsp; Nothing is saved, changes reset on reload</div>
+<header class="site">
+  <div class="wrap header-in">
+    <a class="logo" href="#" onclick="showView('home');return false"><div class="logo-mark">M<span>B</span></div><div class="logo-text"><strong>NorthBox Liquidation</strong><small>Mystery Boxes &amp; Pallets • Canada</small></div></a>
+    <nav class="main" id="mainNav">
+      <button data-nav="home" class="active" onclick="showView('home')">Home</button>
+      <button data-nav="shop" onclick="showView('shop')">Shop</button>
+      <button data-nav="about" onclick="showView('about')">About</button>
+      <button data-nav="contact" onclick="showView('contact')">Contact</button>
+      <button data-nav="admin" onclick="showView('admin')">Admin</button>
+    </nav>
+    <div class="header-actions"><button class="cart-btn" onclick="openCart()">🛒 Cart <span class="cart-count" id="cartCount">0</span></button></div>
+  </div>
+</header>
+
+<main>
+<!-- HOME -->
+<section class="view active" id="view-home" style="padding:0">
+  <div class="hero"><div class="wrap hero-in">
+    <div>
+      <span class="eyebrow">Amazon returns • Overstock • Shelf pulls</span>
+      <h1>Big-box deals.<br><em>Mystery-box</em> prices.</h1>
+      <p class="lead">Sealed mystery boxes and full liquidation pallets from $50 to $1,000 CAD. Every box lists its estimated retail value up front — so you know the upside before you open it.</p>
+      <div class="hero-cta"><button class="btn btn-primary" onclick="showView('shop')">Shop all boxes &amp; pallets →</button><button class="btn btn-outline" style="color:#fff;border-color:rgba(255,255,255,.4)" onclick="showView('about')">How liquidation works</button></div>
+      <div class="hero-stats"><div><b>$50–$1,000</b><span>Price range CAD</span></div><div><b>Up to 72% off</b><span>vs. retail value</span></div><div><b>Free ship $150+</b><span>Across Canada</span></div></div>
+    </div>
+    <div class="hero-card">
+      <div class="hero-card-top"><span class="badge">Best seller</span><span class="badge green">In stock</span></div>
+      <div class="hero-visual">📦</div>
+      <h3 style="margin:0 0 4px;font-size:20px">Premium Mystery Box</h3>
+      <p style="color:#666;margin:0 0 10px;font-size:14px">Electronics, home, toys &amp; more — est. retail $280</p>
+      <div class="price-row"><span class="price">$99.00</span><span class="was">$280.00</span><span class="save">Save 65%</span></div>
+      <button class="btn btn-dark" style="width:100%;margin-top:14px" onclick="openProduct(2)">View this box</button>
+    </div>
+  </div></div>
+
+  <div class="wrap" style="padding-top:44px">
+    <div class="sec-head"><div><h2>Shop by category</h2><p>From a first $50 box to a full resale pallet — pick your level.</p></div></div>
+    <div class="cat-grid">
+      <button class="cat" onclick="filterShop('Mystery Boxes')"><div class="ic">🎁</div><b>Mystery Boxes</b><span>5 boxes • $50–$149</span></button>
+      <button class="cat" onclick="filterShop('Pallets')"><div class="ic">🏭</div><b>Liquidation Pallets</b><span>5 pallets • $299–$1,000</span></button>
+      <button class="cat" onclick="filterShop('Electronics')"><div class="ic">🎧</div><b>Electronics Boxes</b><span>Gadgets &amp; accessories</span></button>
+      <button class="cat" onclick="filterShop('Home')"><div class="ic">🏠</div><b>Home Goods</b><span>Kitchen, decor &amp; tools</span></button>
+    </div>
+  </div>
+
+  <div class="wrap">
+    <div class="sec-head"><div><h2>Featured this week</h2><p>Sample inventory for this demo — stock counts update when you place a demo order.</p></div><button class="btn btn-outline btn-sm" onclick="showView('shop')">View all 10 products →</button></div>
+    <div class="grid-products" id="featuredGrid"></div>
+  </div>
+
+  <div class="wrap" style="padding-bottom:52px">
+    <div class="sec-head"><div><h2>How it works</h2></div></div>
+    <div class="steps">
+      <div class="step"><div class="step-num">1</div><b>Pick a box or pallet</b><p style="color:var(--muted);margin:6px 0 0">Every listing shows price, estimated retail value, category mix, and stock on hand.</p></div>
+      <div class="step"><div class="step-num">2</div><b>Checkout in CAD + HST</b><p style="color:var(--muted);margin:6px 0 0">Transparent pricing — 13% HST calculated at checkout, free shipping on orders $150+.</p></div>
+      <div class="step"><div class="step-num">3</div><b>Unbox or resell</b><p style="color:var(--muted);margin:6px 0 0">Keep the finds, gift them, or resell pallet goods. Contents vary — that's the fun of it.</p></div>
+    </div>
+    <div class="notice" style="margin-top:18px"><strong>Please note:</strong> Liquidation goods are customer returns, overstock, and shelf pulls. Items are untested and sold as-is — cosmetic wear is possible. Estimated retail values are guides, not guarantees.</div>
+  </div>
+</section>
+
+<!-- SHOP -->
+<section class="view" id="view-shop"><div class="wrap">
+  <div class="sec-head"><div><h2>Shop — Boxes &amp; Pallets</h2><p id="resultCount">10 products • All prices CAD</p></div></div>
+  <div class="toolbar">
+    <input type="search" id="searchInput" placeholder="Search boxes, pallets, electronics…" oninput="renderShop()">
+    <select id="sortSelect" onchange="renderShop()"><option value="featured">Sort: Featured</option><option value="low">Price: Low to High</option><option value="high">Price: High to Low</option><option value="savings">Biggest Savings</option><option value="stock">Most Stock</option></select>
+  </div>
+  <div class="chips" id="catChips" style="margin-bottom:18px">
+    <button class="chip active" data-cat="All" onclick="setCat(this)">All</button>
+    <button class="chip" data-cat="Mystery Boxes" onclick="setCat(this)">Mystery Boxes</button>
+    <button class="chip" data-cat="Pallets" onclick="setCat(this)">Pallets</button>
+    <button class="chip" data-cat="Electronics" onclick="setCat(this)">Electronics</button>
+    <button class="chip" data-cat="Home" onclick="setCat(this)">Home</button>
+  </div>
+  <div class="grid-products" id="shopGrid"></div>
+  <div id="shopEmpty" class="empty" style="display:none">No products match that search. Try a different keyword or category.</div>
+</div></section>
+
+<!-- PRODUCT -->
+<section class="view" id="view-product"><div class="wrap">
+  <div class="breadcrumb"><button onclick="showView('shop')">← Back to Shop</button> / <span id="crumbName"></span></div>
+  <div class="product-layout">
+    <div class="product-visual" id="pVisual"></div>
+    <div class="product-info">
+      <span class="badge" id="pBadge"></span> <span class="meta" id="pCat"></span>
+      <h1 id="pName"></h1>
+      <div class="stars" id="pStars"></div>
+      <p id="pDesc" style="color:var(--muted)"></p>
+      <div class="price-row"><span class="price" id="pPrice" style="font-size:40px"></span><span class="was" id="pWas"></span><span class="save" id="pSave"></span></div>
+      <p id="pStock" style="font-weight:700"></p>
+      <div class="includes"><b>What you might find inside</b><ul id="pIncludes" style="margin:8px 0 0;padding-left:18px"></ul></div>
+      <div class="qty-row">
+        <div class="qty-ctrl"><button onclick="changeQty(-1)" aria-label="Decrease quantity">−</button><span id="qtyVal">1</span><button onclick="changeQty(1)" aria-label="Increase quantity">+</button></div>
+        <button class="btn btn-primary" id="pAddBtn" onclick="addCurrentToCart()">Add to cart</button>
+        <button class="btn btn-outline" onclick="buyNow()">Buy now</button>
+      </div>
+      <div style="display:grid;gap:6px;font-size:14px;color:var(--muted)"><span>✓ Free shipping on orders $150+ CAD</span><span>✓ Ships from Ontario warehouse (demo)</span><span>✓ Sold as-is — liquidation goods, untested</span></div>
+    </div>
+  </div>
+</div></section>
+
+<!-- CHECKOUT -->
+<section class="view" id="view-checkout"><div class="wrap">
+  <div class="sec-head" style="margin-top:28px"><div><h2>Checkout</h2><p>Demo checkout — no real payment is taken.</p></div></div>
+  <div class="split">
+    <form class="panel" id="checkoutForm" onsubmit="placeOrder(event)">
+      <h3 style="margin-top:0">Contact &amp; shipping</h3>
+      <div class="form-grid">
+        <div class="field"><label>Full name *</label><input required id="coName" placeholder="Alex Tremblay"></div>
+        <div class="field"><label>Email *</label><input required type="email" id="coEmail" placeholder="alex@example.com"></div>
+        <div class="field full"><label>Street address *</label><input required id="coAddr" placeholder="123 Queen St W"></div>
+        <div class="field"><label>City *</label><input required id="coCity" placeholder="Toronto"></div>
+        <div class="field"><label>Province *</label><select id="coProv"><option>Ontario</option><option>Quebec</option><option>British Columbia</option><option>Alberta</option><option>Manitoba</option><option>Saskatchewan</option><option>Nova Scotia</option><option>New Brunswick</option><option>Newfoundland and Labrador</option><option>Prince Edward Island</option></select></div>
+        <div class="field"><label>Postal code *</label><input required id="coPostal" placeholder="M5V 2A9"></div>
+        <div class="field"><label>Phone</label><input id="coPhone" placeholder="(416) 555-0100"></div>
+      </div>
+      <h3>Payment (demo only)</h3>
+      <div class="notice" style="margin-bottom:14px">This is a demo concept. Do not enter real card details — any values here stay on this page and are never sent anywhere.</div>
+      <div class="form-grid">
+        <div class="field full"><label>Card number</label><input placeholder="4242 4242 4242 4242" maxlength="19"></div>
+        <div class="field"><label>Expiry</label><input placeholder="12 / 28"></div>
+        <div class="field"><label>CVC</label><input placeholder="123" maxlength="4"></div>
+      </div>
+      <button class="btn btn-primary" style="width:100%;margin-top:18px" type="submit">Place demo order →</button>
+    </form>
+    <aside class="panel">
+      <h3 style="margin-top:0">Order summary</h3>
+      <div id="summaryItems" style="display:grid;gap:10px;margin-bottom:14px"></div>
+      <div class="ship-progress" style="border:0;padding:0;background:transparent" id="summaryShip"></div>
+      <div class="totals" id="summaryTotals" style="margin-top:12px"></div>
+    </aside>
+  </div>
+</div></section>
+
+<!-- SUCCESS -->
+<section class="view" id="view-success"><div class="wrap"><div class="success-hero panel" style="margin:40px 0 52px">
+  <div class="check">✓</div><h2 style="font-family:'Barlow Condensed';font-size:38px;text-transform:uppercase;margin:0 0 8px">Order placed — thank you!</h2>
+  <p id="successText" style="color:var(--muted);max-width:520px;margin:0 auto 18px"></p>
+  <div style="display:flex;gap:10px;justify-content:center;flex-wrap:wrap"><button class="btn btn-primary" onclick="showView('shop')">Keep shopping</button><button class="btn btn-outline" onclick="showView('admin')">View order in Admin →</button></div>
+</div></div></section>
+
+<!-- ABOUT -->
+<section class="view" id="view-about"><div class="wrap" style="max-width:860px">
+  <div class="sec-head"><div><h2>About NorthBox Liquidation</h2><p>A Canadian liquidation concept store — demo version.</p></div></div>
+  <p>NorthBox Liquidation (demo concept) buys Amazon customer returns, overstock, and shelf-pull inventory by the truckload, then sorts it into sealed mystery boxes and full pallets for bargain hunters and resellers across Canada.</p>
+  <p>Retailers and marketplaces liquidate inventory for many reasons — a returned item with a dented box, last season's model, or simply too much stock. That inventory still has real value, and liquidation pricing passes the discount on to you: typically 55–72% below estimated retail in this demo's sample pricing.</p>
+  <h3 style="font-family:'Barlow Condensed';font-size:26px;text-transform:uppercase">What to expect</h3>
+  <div class="steps">
+    <div class="step"><b>📦 Boxes ($50–$149)</b><p style="color:var(--muted);margin:6px 0 0">Sealed, mixed-category boxes. Great for gifts, families, and first-time buyers who want the surprise without the commitment.</p></div>
+    <div class="step"><b>🏭 Pallets ($299–$1,000)</b><p style="color:var(--muted);margin:6px 0 0">Bulk lots for resellers, flea-market vendors, and bin-store operators. Manifests are category-level, not item-level.</p></div>
+    <div class="step"><b>⚠️ Sold as-is</b><p style="color:var(--muted);margin:6px 0 0">Liquidation goods are untested. Most items work; some may have cosmetic wear or missing accessories. That's priced in.</p></div>
+  </div>
+  <h3 style="font-family:'Barlow Condensed';font-size:26px;text-transform:uppercase;margin-top:32px">Frequently asked</h3>
+  <div class="faq">
+    <details><summary>Are the box contents guaranteed?</summary><p style="color:var(--muted)">No — contents are genuinely mixed and vary box to box. Each listing shows the category mix and estimated retail value range so you can judge the value before buying.</p></details>
+    <details><summary>How does shipping work?</summary><p style="color:var(--muted)">In this demo: $19.99 flat shipping, free on orders of $150 CAD or more, shipped from Ontario. Pallets ship freight — quoted at checkout in a live store.</p></details>
+    <details><summary>What tax is charged?</summary><p style="color:var(--muted)">This demo applies Ontario's 13% HST to the order total at checkout, as shown in the order summary.</p></details>
+    <details><summary>Can I return a mystery box?</summary><p style="color:var(--muted)">Because contents are a surprise and goods are sold as-is, a live store would typically offer exchanges only for completely empty or incorrect shipments. Policy shown here is illustrative for the demo.</p></details>
+  </div>
+</div></section>
+
+<!-- CONTACT -->
+<section class="view" id="view-contact"><div class="wrap" style="max-width:860px">
+  <div class="sec-head"><div><h2>Contact us</h2><p>Questions about a box, a pallet, or bulk buying? Send a message — it lands in the Admin inbox in this demo.</p></div></div>
+  <div class="split" style="padding-top:0">
+    <form class="panel" onsubmit="sendMessage(event)">
+      <div class="form-grid">
+        <div class="field"><label>Your name *</label><input required id="ctName"></div>
+        <div class="field"><label>Email *</label><input required type="email" id="ctEmail"></div>
+        <div class="field full"><label>Topic</label><select id="ctTopic"><option>Order question</option><option>Pallet / bulk buying</option><option>Shipping</option><option>Other</option></select></div>
+        <div class="field full"><label>Message *</label><textarea required id="ctMsg" rows="5"></textarea></div>
+      </div>
+      <button class="btn btn-primary" style="margin-top:14px" type="submit">Send message</button>
+      <p id="ctDone" style="color:var(--green);font-weight:700;display:none">✓ Message sent — view it in Admin → Messages.</p>
+    </form>
+    <aside class="panel">
+      <h3 style="margin-top:0">Store details (sample)</h3>
+      <p><b>Warehouse</b><br><span style="color:var(--muted)">Toronto, Ontario, Canada</span></p>
+      <p><b>Email</b><br><span style="color:var(--muted)">hello@northbox-demo.example</span></p>
+      <p><b>Hours</b><br><span style="color:var(--muted)">Mon–Sat, 9am–6pm ET</span></p>
+      <p><b>Bulk &amp; pallet inquiries</b><br><span style="color:var(--muted)">Resellers: ask about multi-pallet pricing via the form.</span></p>
+    </aside>
+  </div>
+</div></section>
+
+<!-- ADMIN -->
+<section class="view" id="view-admin"><div class="wrap">
+  <div class="sec-head" style="margin-top:28px"><div><h2>Admin — Store Backend</h2><p>Demo backend. Edits apply instantly on this page and reset on reload.</p></div><span class="badge dark">Demo admin • No login</span></div>
+  <div class="stat-grid">
+    <div class="stat"><span>Revenue (demo orders)</span><b id="statRevenue">$0</b></div>
+    <div class="stat"><span>Orders</span><b id="statOrders">0</b></div>
+    <div class="stat"><span>Products live</span><b id="statProducts">10</b></div>
+    <div class="stat"><span>Low stock (≤ 5)</span><b id="statLow">0</b></div>
+  </div>
+  <div class="admin-tabs">
+    <button class="chip active" data-atab="products" onclick="setAdminTab(this)">Products</button>
+    <button class="chip" data-atab="orders" onclick="setAdminTab(this)">Orders</button>
+    <button class="chip" data-atab="messages" onclick="setAdminTab(this)">Messages <span id="msgCount"></span></button>
+  </div>
+
+  <div id="atab-products">
+    <div class="panel" style="margin-bottom:14px">
+      <h3 style="margin-top:0">Add a product</h3>
+      <form class="form-grid" onsubmit="adminAddProduct(event)">
+        <div class="field"><label>Name *</label><input required id="npName" placeholder="Weekend Mystery Box"></div>
+        <div class="field"><label>Category</label><select id="npCat"><option>Mystery Boxes</option><option>Pallets</option><option>Electronics</option><option>Home</option></select></div>
+        <div class="field"><label>Price CAD *</label><input required type="number" min="1" step="0.01" id="npPrice" placeholder="75"></div>
+        <div class="field"><label>Est. retail CAD *</label><input required type="number" min="1" step="0.01" id="npRetail" placeholder="210"></div>
+        <div class="field"><label>Stock *</label><input required type="number" min="0" id="npStock" placeholder="20"></div>
+        <div class="field"><label>Icon</label><select id="npIcon"><option>📦</option><option>🎁</option><option>🎧</option><option>🏠</option><option>🏭</option><option>🧸</option></select></div>
+        <div class="field full"><button class="btn btn-dark btn-sm" type="submit">+ Add product</button></div>
+      </form>
+    </div>
+    <div class="table-wrap"><table><thead><tr><th>Product</th><th>Category</th><th>Price CAD</th><th>Retail</th><th>Stock</th><th></th></tr></thead><tbody id="adminProductRows"></tbody></table></div>
+  </div>
+
+  <div id="atab-orders" style="display:none">
+    <div class="table-wrap"><table><thead><tr><th>Order</th><th>Customer</th><th>Items</th><th>Total CAD</th><th>Status</th></tr></thead><tbody id="adminOrderRows"></tbody></table></div>
+    <div id="ordersEmpty" class="empty" style="margin-top:12px">No orders yet — place a demo order through checkout and it will appear here.</div>
+  </div>
+
+  <div id="atab-messages" style="display:none">
+    <div id="messageList" style="display:grid;gap:12px"></div>
+    <div id="messagesEmpty" class="empty">No messages yet — send one from the Contact page.</div>
+  </div>
+  <div style="height:52px"></div>
+</div></section>
+</main>
+
+<footer><div class="wrap">
+  <div><b style="font-family:'Barlow Condensed';font-size:20px;text-transform:uppercase">NorthBox Liquidation — Demo</b><p style="margin:8px 0 0;max-width:420px">A demo concept store built to showcase an e-commerce build for a Canadian Amazon liquidation &amp; mystery box business. All products, prices, and store details are sample data.</p></div>
+  <div><b>Shop</b><p><a href="#" onclick="showView('shop');return false">All products</a><br><a href="#" onclick="filterShop('Mystery Boxes');return false">Mystery boxes</a><br><a href="#" onclick="filterShop('Pallets');return false">Pallets</a></p></div>
+  <div><b>Store</b><p><a href="#" onclick="showView('about');return false">About</a><br><a href="#" onclick="showView('contact');return false">Contact</a><br><a href="#" onclick="showView('admin');return false">Admin demo</a></p></div>
+</div></footer>
+
+<!-- CART DRAWER -->
+<div class="drawer-overlay" id="drawerOverlay" onclick="closeCart()"></div>
+<aside class="drawer" id="cartDrawer" aria-label="Shopping cart">
+  <div class="drawer-head"><h3>Your cart</h3><button class="btn btn-outline btn-sm" onclick="closeCart()">Close ✕</button></div>
+  <div class="ship-progress" id="shipProgress"></div>
+  <div class="cart-items" id="cartItems"></div>
+  <div class="drawer-foot"><div class="totals" id="cartTotals"></div><button class="btn btn-primary" style="width:100%;margin-top:12px" id="checkoutBtn" onclick="goCheckout()">Go to checkout →</button></div>
+</aside>
+<div class="toast" id="toast"></div>
+
+<script>
+var PRODUCTS=[
+ {id:1,name:"Starter Mystery Box",cat:"Mystery Boxes",price:50,retail:140,stock:42,rating:4.5,reviews:212,icon:"🎁",bg:"linear-gradient(135deg,#ffe8cc,#ffd8a8)",badge:"Great first box",desc:"A sealed starter box of mixed Amazon returns and overstock — a little of everything, sized for first-time buyers.",includes:["Mixed home, toy & gadget items","Typically 6–10 items","Sealed & unopened by us"]},
+ {id:2,name:"Premium Mystery Box",cat:"Mystery Boxes",price:99,retail:280,stock:28,rating:4.8,reviews:486,icon:"📦",bg:"linear-gradient(135deg,#ffba08,#f48c06)",badge:"Best seller",desc:"Our best-selling box. Higher-value mix with a stronger electronics and brand-name skew.",includes:["Electronics & accessories included","Typically 8–14 items","Higher brand-name mix"]},
+ {id:3,name:"Mega Mystery Box",cat:"Mystery Boxes",price:149,retail:420,stock:15,rating:4.7,reviews:198,icon:"🧰",bg:"linear-gradient(135deg,#d3f9d8,#b2f2bb)",badge:"Biggest box",desc:"Double-size box for serious bargain hunters — more items, higher retail ceiling.",includes:["Typically 14–22 items","Home + electronics + toys","Our highest retail ceiling box"]},
+ {id:4,name:"Electronics Mystery Box",cat:"Electronics",price:129,retail:350,stock:19,rating:4.6,reviews:264,icon:"🎧",bg:"linear-gradient(135deg,#d0ebff,#a5d8ff)",badge:"Gadget fans",desc:"Headphones, chargers, smart-home bits, cases and more — all electronics, all a surprise.",includes:["Headphones & audio","Smart home & charging gear","Cables, cases & accessories"]},
+ {id:5,name:"Home Goods Mystery Box",cat:"Home",price:79,retail:210,stock:33,rating:4.4,reviews:151,icon:"🏠",bg:"linear-gradient(135deg,#e7f5ff,#ffe3e3)",badge:"Kitchen & home",desc:"Kitchen tools, decor, storage and small appliances from returns and overstock.",includes:["Kitchen & dining items","Decor & storage","Small home appliances"]},
+ {id:6,name:"Amazon Returns Pallet — Small",cat:"Pallets",price:299,retail:850,stock:8,rating:4.3,reviews:67,icon:"🏭",bg:"linear-gradient(135deg,#f1f3f5,#dee2e6)",badge:"Reseller starter",desc:"Approx. 1.2 m pallet of mixed general-merchandise returns. Category-level manifest.",includes:["Approx. 60–100 units","General merchandise mix","Forklift-friendly pallet"]},
+ {id:7,name:"Amazon Returns Pallet — Medium",cat:"Pallets",price:549,retail:1600,stock:6,rating:4.5,reviews:43,icon:"🏭",bg:"linear-gradient(135deg,#fff3bf,#ffe066)",badge:"Most popular pallet",desc:"A fuller pallet with a stronger home and electronics mix — built for active resellers.",includes:["Approx. 120–180 units","Home + electronics skew","Category-level manifest"]},
+ {id:8,name:"General Merchandise Pallet",cat:"Pallets",price:649,retail:1850,stock:5,rating:4.4,reviews:38,icon:"🚚",bg:"linear-gradient(135deg,#ffe8cc,#ffc078)",badge:"Bin-store ready",desc:"Mixed general merchandise suited to bin stores, flea markets, and discount retailers.",includes:["Approx. 150–220 units","Toys, home, seasonal & more","Sold by the pallet only"]},
+ {id:9,name:"Amazon Returns Pallet — Large",cat:"Pallets",price:799,retail:2300,stock:4,rating:4.6,reviews:29,icon:"🏭",bg:"linear-gradient(135deg,#d3f9d8,#8ce99a)",badge:"High unit count",desc:"Our largest standard returns pallet — maximum unit count for high-volume sellers.",includes:["Approx. 200–280 units","Mixed categories","Freight shipping (demo)"]},
+ {id:10,name:"Premium Liquidation Pallet",cat:"Pallets",price:1000,retail:2900,stock:3,rating:4.9,reviews:21,icon:"💎",bg:"linear-gradient(135deg,#e5dbff,#d0bfff)",badge:"Top tier",desc:"Hand-selected premium lot with the highest estimated retail value in the store.",includes:["Approx. 140–190 units","Premium brand skew","Highest retail value lot"]}
+];
+var cart=[]; // {id, qty}
+var orders=[]; var messages=[
+ {name:"Jordan M.",email:"jordan@example.com",topic:"Pallet / bulk buying",msg:"Hi — do you offer a discount if I take 3 medium pallets at once? I'm setting up a small bin store in Hamilton.",date:"Sample message"},
+ {name:"Priya S.",email:"priya@example.com",topic:"Order question",msg:"Loved my Premium Box! Will you be restocking the Electronics Box soon?",date:"Sample message"}
+];
+var currentProduct=null, currentQty=1, activeCat="All", orderSeq=1001;
+
+function money(n){return "$"+n.toFixed(2)}
+function prod(id){return PRODUCTS.find(function(p){return p.id===id})}
+function savings(p){return Math.round((1-p.price/p.retail)*100)}
+function starsHTML(p){var full=Math.round(p.rating);var s="";for(var i=0;i<5;i++)s+= i<full?"★":"☆";return s+' <span>'+p.rating+' ('+p.reviews+')</span>'}
+function toast(msg){var t=document.getElementById('toast');t.textContent=msg;t.classList.add('show');setTimeout(function(){t.classList.remove('show')},2400)}
+
+function showView(v){
+ document.querySelectorAll('.view').forEach(function(el){el.classList.remove('active')});
+ document.getElementById('view-'+v).classList.add('active');
+ document.querySelectorAll('#mainNav button').forEach(function(b){b.classList.toggle('active',b.dataset.nav===v)});
+ closeCart(); window.scrollTo({top:0,behavior:'smooth'});
+ if(v==='admin')renderAdmin(); if(v==='checkout')renderSummary();
+}
+function filterShop(cat){activeCat=cat;showView('shop');syncChips();renderShop()}
+function setCat(btn){activeCat=btn.dataset.cat;syncChips();renderShop()}
+function syncChips(){document.querySelectorAll('#catChips .chip').forEach(function(c){c.classList.toggle('active',c.dataset.cat===activeCat)})}
+
+function cardHTML(p){
+ var out=p.stock<=0;
+ return '<article class="card"><div class="card-visual" style="background:'+p.bg+'"><span class="badge">'+p.badge+'</span><span class="stock-pill">'+(out?'Out of stock':p.stock+' in stock')+'</span><span>'+p.icon+'</span></div>'
+ +'<div class="card-body"><span class="meta">'+p.cat+'</span><h3>'+p.name+'</h3><div class="stars">'+starsHTML(p)+'</div>'
+ +'<div class="price-row"><span class="price">'+money(p.price)+'</span><span class="was">'+money(p.retail)+'</span><span class="save">−'+savings(p)+'%</span></div>'
+ +'<div class="card-foot"><button class="btn btn-outline btn-sm" onclick="openProduct('+p.id+')">Details</button><button class="btn btn-primary btn-sm" '+(out?'disabled style="opacity:.5"':'')+' onclick="addToCart('+p.id+',1)">Add to cart</button></div></div></article>';
+}
+function renderFeatured(){document.getElementById('featuredGrid').innerHTML=[PRODUCTS[1],PRODUCTS[3],PRODUCTS[6]].map(cardHTML).join('')}
+function renderShop(){
+ var q=(document.getElementById('searchInput').value||"").toLowerCase();
+ var sort=document.getElementById('sortSelect').value;
+ var list=PRODUCTS.filter(function(p){var okCat=activeCat==="All"||p.cat===activeCat;var okQ=!q||(p.name+" "+p.cat+" "+p.desc).toLowerCase().includes(q);return okCat&&okQ});
+ if(sort==="low")list.sort(function(a,b){return a.price-b.price});
+ if(sort==="high")list.sort(function(a,b){return b.price-a.price});
+ if(sort==="savings")list.sort(function(a,b){return savings(b)-savings(a)});
+ if(sort==="stock")list.sort(function(a,b){return b.stock-a.stock});
+ document.getElementById('shopGrid').innerHTML=list.map(cardHTML).join('');
+ document.getElementById('shopEmpty').style.display=list.length?'none':'block';
+ document.getElementById('resultCount').textContent=list.length+' product'+(list.length===1?'':'s')+' • All prices CAD';
+}
+function openProduct(id){
+ var p=prod(id);currentProduct=p;currentQty=1;document.getElementById('qtyVal').textContent=1;
+ document.getElementById('crumbName').textContent=p.name;
+ document.getElementById('pVisual').style.background=p.bg;document.getElementById('pVisual').textContent=p.icon;
+ document.getElementById('pBadge').textContent=p.badge;document.getElementById('pCat').textContent=p.cat;
+ document.getElementById('pName').textContent=p.name;document.getElementById('pStars').innerHTML=starsHTML(p);
+ document.getElementById('pDesc').textContent=p.desc;
+ document.getElementById('pPrice').textContent=money(p.price);document.getElementById('pWas').textContent=money(p.retail);
+ document.getElementById('pSave').textContent='Save '+savings(p)+'% vs. retail';
+ document.getElementById('pStock').textContent=p.stock>0?('● In stock — '+p.stock+' available'):'○ Out of stock';
+ document.getElementById('pStock').style.color=p.stock>0?'var(--green)':'var(--red)';
+ document.getElementById('pIncludes').innerHTML=p.includes.map(function(i){return '<li>'+i+'</li>'}).join('');
+ document.getElementById('pAddBtn').disabled=p.stock<=0;
+ showView('product');document.querySelectorAll('#mainNav button').forEach(function(b){b.classList.toggle('active',b.dataset.nav==='shop')});
+}
+function changeQty(d){var p=currentProduct;currentQty=Math.max(1,Math.min(p.stock||1,currentQty+d));document.getElementById('qtyVal').textContent=currentQty}
+function addCurrentToCart(){addToCart(currentProduct.id,currentQty)}
+function buyNow(){addToCart(currentProduct.id,currentQty,true);showView('checkout')}
+
+function cartQty(){return cart.reduce(function(s,i){return s+i.qty},0)}
+function cartSubtotal(){return cart.reduce(function(s,i){return s+prod(i.id).price*i.qty},0)}
+function addToCart(id,qty,silent){
+ var p=prod(id);var line=cart.find(function(i){return i.id===id});
+ var inCart=line?line.qty:0;
+ if(inCart+qty>p.stock){toast('Only '+p.stock+' in stock for '+p.name);return}
+ if(line)line.qty+=qty;else cart.push({id:id,qty:qty});
+ updateCartUI(); if(!silent){toast('Added to cart — '+p.name);openCart()}
+}
+function setLineQty(id,qty){
+ var p=prod(id);qty=Math.max(0,Math.min(p.stock,qty));
+ if(qty===0)cart=cart.filter(function(i){return i.id!==id});
+ else cart.find(function(i){return i.id===id}).qty=qty;
+ updateCartUI(); if(document.getElementById('view-checkout').classList.contains('active'))renderSummary();
+}
+function shipProgressHTML(sub){
+ var TH=150;var pct=Math.min(100,sub/TH*100);
+ if(sub>=TH)return '<b style="color:var(--green)">🎉 You unlocked FREE shipping!</b><div class="progress"><i style="width:100%"></i></div>';
+ return '<b>Add '+money(TH-sub)+' more for FREE shipping</b> <span style="color:var(--muted)">(free over $150 CAD)</span><div class="progress"><i style="width:'+pct+'%"></i></div>';
+}
+function totals(sub){
+ var ship=sub===0?0:(sub>=150?0:19.99);var hst=(sub+ship)*0.13;return{ship:ship,hst:hst,total:sub+ship+hst};
+}
+function updateCartUI(){
+ document.getElementById('cartCount').textContent=cartQty();
+ var box=document.getElementById('cartItems');
+ if(!cart.length){box.innerHTML='<div class="empty">Your cart is empty.<br><button class="btn btn-primary btn-sm" style="margin-top:12px" onclick="closeCart();showView(\'shop\')">Browse the shop</button></div>'}
+ else box.innerHTML=cart.map(function(i){var p=prod(i.id);return '<div class="cart-item"><div class="cart-thumb" style="background:'+p.bg+'">'+p.icon+'</div><div style="flex:1"><b style="font-size:15px">'+p.name+'</b><div style="color:var(--muted);font-size:13px">'+money(p.price)+' CAD each</div><div class="qty-ctrl" style="margin-top:6px"><button onclick="setLineQty('+p.id+','+(i.qty-1)+')">−</button><span>'+i.qty+'</span><button onclick="setLineQty('+p.id+','+(i.qty+1)+')">+</button></div></div><div style="text-align:right"><b>'+money(p.price*i.qty)+'</b><br><button style="background:none;border:0;color:var(--red);font-weight:700;cursor:pointer;padding:8px 0" onclick="setLineQty('+p.id+',0)">Remove</button></div></div>'}).join('');
+ var sub=cartSubtotal();var t=totals(sub);
+ document.getElementById('shipProgress').innerHTML=cart.length?shipProgressHTML(sub):'<b>Free shipping on orders $150+ CAD</b>';
+ document.getElementById('cartTotals').innerHTML='<div><span>Subtotal</span><span>'+money(sub)+'</span></div><div><span>Shipping</span><span>'+(sub===0?'—':(t.ship===0?'FREE':money(t.ship)))+'</span></div><div><span>HST (13%)</span><span>'+money(t.hst)+'</span></div><div class="grand"><span>Total CAD</span><span>'+money(t.total)+'</span></div>';
+ document.getElementById('checkoutBtn').disabled=!cart.length;document.getElementById('checkoutBtn').style.opacity=cart.length?1:.5;
+}
+function openCart(){document.getElementById('cartDrawer').classList.add('open');document.getElementById('drawerOverlay').classList.add('open')}
+function closeCart(){document.getElementById('cartDrawer').classList.remove('open');document.getElementById('drawerOverlay').classList.remove('open')}
+function goCheckout(){if(!cart.length)return;closeCart();showView('checkout')}
+
+function renderSummary(){
+ var box=document.getElementById('summaryItems');
+ box.innerHTML=cart.map(function(i){var p=prod(i.id);return '<div style="display:flex;justify-content:space-between;gap:10px"><span>'+p.icon+' '+p.name+' × '+i.qty+'</span><b>'+money(p.price*i.qty)+'</b></div>'}).join('')||'<p style="color:var(--muted)">Cart is empty.</p>';
+ var sub=cartSubtotal();var t=totals(sub);
+ document.getElementById('summaryShip').innerHTML=shipProgressHTML(sub);
+ document.getElementById('summaryTotals').innerHTML='<div><span>Subtotal</span><span>'+money(sub)+'</span></div><div><span>Shipping</span><span>'+(t.ship===0?'FREE':money(t.ship))+'</span></div><div><span>HST (13% Ontario)</span><span>'+money(t.hst)+'</span></div><div class="grand"><span>Total CAD</span><span>'+money(t.total)+'</span></div>';
+}
+function placeOrder(e){
+ e.preventDefault(); if(!cart.length){toast('Your cart is empty');return}
+ var sub=cartSubtotal();var t=totals(sub);
+ var items=cart.map(function(i){var p=prod(i.id);return{name:p.name,qty:i.qty,price:p.price}});
+ cart.forEach(function(i){prod(i.id).stock-=i.qty});
+ var order={num:'NB-'+(orderSeq++),customer:document.getElementById('coName').value,email:document.getElementById('coEmail').value,city:document.getElementById('coCity').value,prov:document.getElementById('coProv').value,items:items,total:t.total,status:'Placed'};
+ orders.unshift(order); cart=[]; updateCartUI(); renderShop(); renderFeatured();
+ document.getElementById('successText').textContent='Order '+order.num+' confirmed for '+order.customer+' — total '+money(order.total)+' CAD (incl. 13% HST). A confirmation would be emailed to '+order.email+' in a live store. Stock counts and the Admin orders list have been updated for this demo session.';
+ showView('success'); document.getElementById('checkoutForm').reset();
+}
+function sendMessage(e){
+ e.preventDefault();
+ messages.unshift({name:document.getElementById('ctName').value,email:document.getElementById('ctEmail').value,topic:document.getElementById('ctTopic').value,msg:document.getElementById('ctMsg').value,date:'Just now (demo)'});
+ e.target.reset();document.getElementById('ctDone').style.display='block';toast('Message sent — see Admin → Messages');
+}
+/* ADMIN */
+function setAdminTab(btn){
+ document.querySelectorAll('[data-atab]').forEach(function(b){b.classList.toggle('active',b===btn)});
+ ['products','orders','messages'].forEach(function(k){document.getElementById('atab-'+k).style.display=k===btn.dataset.atab?'block':'none'});
+ renderAdmin();
+}
+function renderAdmin(){
+ var rev=orders.reduce(function(s,o){return s+o.total},0);
+ document.getElementById('statRevenue').textContent=money(rev);
+ document.getElementById('statOrders').textContent=orders.length;
+ document.getElementById('statProducts').textContent=PRODUCTS.length;
+ document.getElementById('statLow').textContent=PRODUCTS.filter(function(p){return p.stock<=5}).length;
+ document.getElementById('msgCount').textContent=messages.length?'('+messages.length+')':'';
+ document.getElementById('adminProductRows').innerHTML=PRODUCTS.map(function(p){
+  return '<tr><td><b>'+p.icon+' '+p.name+'</b></td><td>'+p.cat+'</td><td><input type="number" min="1" step="0.01" value="'+p.price+'" style="width:100px" onchange="adminEdit('+p.id+',\'price\',this.value)"></td><td>'+money(p.retail)+'</td><td><input type="number" min="0" value="'+p.stock+'" style="width:80px" onchange="adminEdit('+p.id+',\'stock\',this.value)"></td><td><button class="btn btn-outline btn-sm" onclick="adminDelete('+p.id+')">Delete</button></td></tr>'}).join('');
+ document.getElementById('adminOrderRows').innerHTML=orders.map(function(o,idx){
+  var count=o.items.reduce(function(s,i){return s+i.qty},0);
+  return '<tr><td><b>'+o.num+'</b><br><span style="color:var(--muted)">'+o.city+', '+o.prov+'</span></td><td>'+o.customer+'<br><span style="color:var(--muted)">'+o.email+'</span></td><td>'+o.items.map(function(i){return i.name+' × '+i.qty}).join('<br>')+'<br><span style="color:var(--muted)">'+count+' item(s)</span></td><td><b>'+money(o.total)+'</b></td><td><select onchange="adminOrderStatus('+idx+',this.value)"><option'+(o.status==='Placed'?' selected':'')+'>Placed</option><option'+(o.status==='Processing'?' selected':'')+'>Processing</option><option'+(o.status==='Shipped'?' selected':'')+'>Shipped</option><option'+(o.status==='Delivered'?' selected':'')+'>Delivered</option></select></td></tr>'}).join('');
+ document.getElementById('ordersEmpty').style.display=orders.length?'none':'block';
+ document.getElementById('messageList').innerHTML=messages.map(function(m){return '<div class="panel"><div style="display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap"><b>'+m.name+'</b><span class="badge">'+m.topic+'</span></div><div style="color:var(--muted);font-size:13px">'+m.email+' • '+m.date+'</div><p style="margin:8px 0 0">'+m.msg+'</p></div>'}).join('');
+ document.getElementById('messagesEmpty').style.display=messages.length?'none':'block';
+}
+function adminEdit(id,field,val){var p=prod(id);p[field]=field==='stock'?Math.max(0,parseInt(val)||0):Math.max(0,parseFloat(val)||0);renderShop();renderFeatured();renderAdmin();toast('Updated '+p.name)}
+function adminDelete(id){PRODUCTS=PRODUCTS.filter(function(p){return p.id!==id});cart=cart.filter(function(i){return i.id!==id});updateCartUI();renderShop();renderFeatured();renderAdmin();toast('Product deleted (demo)')}
+function adminOrderStatus(idx,val){orders[idx].status=val;toast('Order '+orders[idx].num+' → '+val)}
+function adminAddProduct(e){
+ e.preventDefault();
+ var id=Math.max.apply(null,PRODUCTS.map(function(p){return p.id}).concat([0]))+1;
+ PRODUCTS.push({id:id,name:document.getElementById('npName').value,cat:document.getElementById('npCat').value,price:parseFloat(document.getElementById('npPrice').value),retail:parseFloat(document.getElementById('npRetail').value),stock:parseInt(document.getElementById('npStock').value),rating:5.0,reviews:0,icon:document.getElementById('npIcon').value,bg:"linear-gradient(135deg,#ffe8cc,#ffd8a8)",badge:"New",desc:"Newly added demo product.",includes:["Mixed contents — see store for details"]});
+ e.target.reset();renderShop();renderFeatured();renderAdmin();toast('Product added — find it in the Shop');
+}
+renderFeatured();renderShop();updateCartUI();
+</script>
+</body>
+</html>
